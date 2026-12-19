@@ -55,7 +55,7 @@ autosectionlabel_prefix_document = True
 
 # -- Options for todo extension ----------------------------------------------
 
-todo_include_todos = True
+todo_include_todos = False
 
 # -- Source file suffix ------------------------------------------------------
 

@@ -671,7 +671,7 @@ Token 数；以及逐位置接受率，用来判断是第一个候选就不准�
   <https://arxiv.org/abs/2307.09702>
 - Zheng 等人，SGLang: Efficient Execution of Structured Language Model Programs，
   2024：结构化生成、约束解码与运行时优化
-  <https://arxiv.org/abs/2312.10461>
+  <https://arxiv.org/abs/2312.07104>
 - vLLM 文档：投机解码配置与支持的方法
   <https://docs.vllm.ai/en/latest/features/spec_decode.html>
 - SGLang 文档：投机解码、结构化输出与并行配置
