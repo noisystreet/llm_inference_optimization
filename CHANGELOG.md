@@ -29,6 +29,10 @@
 - 完成第 6 章《批处理与调度》正文，补充静态批处理与连续批处理对比、调度器队列与令牌预算、
   Chunked Prefill、抢占与容量规划、批大小定量权衡、调度指标诊断与常见陷阱。
 - 术语表新增调度器、静态批处理、填充、令牌预算、优先级调度与饥饿等术语。
+- 完成第 7 章《注意力算子优化》正文，梳理 Prefill 与 Decode 注意力的计算与访存特征、
+  MHA/MQA/GQA/MLA 的 KV 压缩公式、FlashAttention 分块与在线 Softmax、FlashDecoding
+  与 Split-KV、分页 KV 与混合批次内核，并给出 Qwen2.5-7B 的定量估算与常见陷阱。
+- 术语表新增矩阵吸收、分块计算、在线 Softmax 与 FlashDecoding 等术语。
 
 ### Changed
 
