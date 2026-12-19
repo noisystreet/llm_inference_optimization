@@ -1,0 +1,24 @@
+# Sphinx 构建输出
+_build/
+build/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+.ruff_cache/
+
+# 编辑器/系统文件
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# 临时文件
+*.tmp
+*.bak
+
+# 本地技术调研用的外部源码副本
+agent_space/

@@ -1,0 +1,44 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: mixed-line-ending
+        args: [--fix=lf]
+
+  - repo: https://github.com/sphinx-contrib/sphinx-lint
+    rev: v1.1.0
+    hooks:
+      - id: sphinx-lint
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+        files: ^(scripts|tools)/.*\.py$
+      - id: ruff-format
+        files: ^(scripts|tools)/.*\.py$
+
+  - repo: local
+    hooks:
+      - id: cjk-spacing
+        name: CJK spacing check
+        entry: python3 scripts/check-cjk-spacing.py
+        language: system
+        pass_filenames: false
+
+      - id: rst-check
+        name: RST syntax check
+        entry: bash scripts/check-rst.sh
+        language: system
+        pass_filenames: false
+
+      - id: markdown-width
+        name: Markdown line width check
+        entry: python3 tools/check_markdown_width.py
+        language: system
+        pass_filenames: false
