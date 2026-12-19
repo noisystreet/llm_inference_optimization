@@ -81,7 +81,7 @@ def fix_line(line):
                 found = True
                 break
             if end < len(result) and CJK_RE.match(result[end]):
-                result = result[: end + 1] + " " + result[end + 1 :]
+                result = result[:end] + " " + result[end:]
                 found = True
                 break
     return result
