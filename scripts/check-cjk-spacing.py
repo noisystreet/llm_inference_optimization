@@ -29,22 +29,24 @@ def _indent(line):
 
 
 def iter_content_lines(lines):
-    """逐行产出 (行号, 内容)，跳过指令块与代码块内部的行。"""
+    """逐行产出 (行号, 内容, 是否跳过)，指令块与代码块内部的行标记为跳过。"""
     block_indent = None  # 当前被跳过块的缩进基准
     for lineno, raw in enumerate(lines, 1):
         line = raw.rstrip("\n")
         stripped = line.strip()
+        skipped = False
 
         if block_indent is not None:
             if not stripped or _indent(line) > block_indent:
-                continue
-            block_indent = None
+                skipped = True
+            else:
+                block_indent = None
 
-        if DIRECTIVE_RE.match(line):
+        if not skipped and DIRECTIVE_RE.match(line):
             block_indent = _indent(line)
-            continue
+            skipped = True
 
-        yield lineno, line
+        yield lineno, line, skipped
 
 
 def check_line(line):
@@ -115,8 +117,8 @@ def main():
         new_lines = []
         modified = False
 
-        for lineno, line in iter_content_lines(lines):
-            issues = check_line(line)
+        for lineno, line, is_directive in iter_content_lines(lines):
+            issues = [] if is_directive else check_line(line)
             for col, msg in issues:
                 total_issues += 1
                 print(f"  {relpath}:{lineno}:{col} {msg}")
