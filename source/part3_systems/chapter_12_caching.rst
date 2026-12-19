@@ -36,7 +36,7 @@
 KV 缓存与复用不是同一件事
 -------------------------
 
-第 5 章介绍过，自回归生成每生成一个 Token，都需要读取历史 Token 的键值；KV 缓存
+:ref:`第 5 章 <chapter-05>` 介绍过，自回归生成每生成一个 Token，都需要读取历史 Token 的键值；KV 缓存
 把这些键值保存在显存中，避免 Decode 每一步重算注意力。但普通的 KV 缓存只是“当前
 请求内部的记忆”：请求结束后缓存被释放，下一个携带相同系统提示词的请求仍要把提示词
 重新 Prefill 一遍。
@@ -143,7 +143,7 @@ Tree）组织缓存中的 Token 序列：树上的每条边对应一段共同的
 
 缓存带来的不只是算力节省，也会增加显存压力。每个被保留的前缀块都要占用原本可用于
 其他请求 KV 的显存；如果共享前缀很短、命中频率很低，保留这些块反而会降低可并发
-请求数。第 6 章讨论的容量与并发关系在这里仍然成立：缓存容量、并发度与命中率是
+请求数。:ref:`第 6 章 <chapter-06>` 讨论的容量与并发关系在这里仍然成立：缓存容量、并发度与命中率是
 一个三角权衡，不能只看命中率数字。
 
 缓存生命周期与一致性
@@ -460,7 +460,7 @@ Token 级命中率为 :math:`h = T_h / T`。若没有缓存时每 Token 平均 P
 - vLLM 文档：自动前缀缓存与 KV 缓存配置
   <https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html>
 - SGLang 文档：RadixAttention 与缓存机制
-  <https://docs.sglang.ai/>
+  <https://docs.sglang.io/>
 - OpenAI 文档：提示词缓存（Prompt Caching）与缓存计费
   <https://platform.openai.com/docs/guides/prompt-caching>
 - Anthropic 文档：提示词缓存与缓存断点
@@ -489,5 +489,4 @@ Token 级命中率为 :math:`h = T_h / T`。若没有缓存时每 Token 平均 P
   版本变化时应主动失效，避免把过期或跨租户的结果复用给错误的请求。
 
 下一章讨论长上下文推理优化，从位置编码与注意力复杂度出发，分析长上下文下的显存、
-带宽、KV 管理与 Prefill/Decode 权衡，参见 :ref:`第 13 章 长上下文推理优化
-<chapter-13>`。
+带宽、KV 管理与 Prefill/Decode 权衡，参见 :ref:`第 13 章 <chapter-13>`。

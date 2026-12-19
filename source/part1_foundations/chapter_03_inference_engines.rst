@@ -7,7 +7,7 @@
 本章概述
 ========
 
-第 2 章从 GPU 规格与显存账本出发，说明了推理性能受哪些物理条件约束。但把模型权重变成
+:ref:`第 2 章 <chapter-02>` 从 GPU 规格与显存账本出发，说明了推理性能受哪些物理条件约束。但把模型权重变成
 一个能同时服务成百上千请求的系统，还需要解决请求排队、KV 缓存分配、批处理调度、采样、
 流式输出、多卡并行与监控等一系列工程问题。承担这些职责的软件，就是推理框架。
 
@@ -595,23 +595,6 @@ Ollama 还针对本地开发工作流提供了便捷集成，例如通过 ``olla
 请求格式，分词器、对话模板、工具调用协议、采样默认值、约束解码语义、投机解码行为与
 性能特征仍可能不同。真正迁移时，应把客户端协议兼容与模型输出回归分开验证。
 
-延伸阅读
-========
-
-- PagedAttention 论文：<https://arxiv.org/abs/2309.06180>
-- SGLang 论文：<https://arxiv.org/abs/2312.07104>
-- DistServe 论文（Prefill-Decode 分离）：<https://arxiv.org/abs/2401.09670>
-- vLLM 文档与 V1 指南：<https://docs.vllm.ai/en/latest/usage/v1_guide/>
-- SGLang v1.0 发布说明：<https://www.lmsys.org/blog/2026-12-04-sglang-v1>
-- TensorRT-LLM 1.3.0 架构概览：
-  <https://nvidia.github.io/TensorRT-LLM/1.3.0/developer-guide/overview.html>
-- TensorRT-LLM 1.3.0 性能总览：
-  <https://nvidia.github.io/TensorRT-LLM/1.3.0/developer-guide/perf-overview.html>
-- TGI 仓库与维护状态说明：<https://github.com/huggingface/text-generation-inference>
-- llama.cpp 仓库与 v1.0 发布博客：<https://github.com/ggml-org/llama.cpp>、
-  <https://huggingface.co/blog/ggml-org/llama-cpp-v1>
-- Ollama 0.30 发布博客：<https://ollama.com/blog/improved-performance-and-model-support-with-gguf>
-
 常见陷阱
 ========
 
@@ -633,6 +616,23 @@ Ollama 还针对本地开发工作流提供了便捷集成，例如通过 ``olla
 - 把本地框架直接用于高并发在线服务：llama.cpp 与 Ollama 面向本地与个人工作流，
   高并发集群、多租户隔离与分离部署应优先评估 vLLM、SGLang 或 TensorRT-LLM。
 
+延伸阅读
+========
+
+- PagedAttention 论文：<https://arxiv.org/abs/2309.06180>
+- SGLang 论文：<https://arxiv.org/abs/2312.07104>
+- DistServe 论文（Prefill-Decode 分离）：<https://arxiv.org/abs/2401.09670>
+- vLLM 文档与 V1 指南：<https://docs.vllm.ai/en/latest/usage/v1_guide/>
+- SGLang v1.0 发布说明：<https://www.lmsys.org/blog/2026-12-04-sglang-v1>
+- TensorRT-LLM 1.3.0 架构概览：
+  <https://nvidia.github.io/TensorRT-LLM/1.3.0/developer-guide/overview.html>
+- TensorRT-LLM 1.3.0 性能总览：
+  <https://nvidia.github.io/TensorRT-LLM/1.3.0/developer-guide/perf-overview.html>
+- TGI 仓库与维护状态说明：<https://github.com/huggingface/text-generation-inference>
+- llama.cpp 仓库与 v1.0 发布博客：<https://github.com/ggml-org/llama.cpp>、
+  <https://huggingface.co/blog/ggml-org/llama-cpp-v1>
+- Ollama 0.30 发布博客：<https://ollama.com/blog/improved-performance-and-model-support-with-gguf>
+
 本章小结
 ========
 
@@ -650,4 +650,4 @@ Ollama 还针对本地开发工作流提供了便捷集成，例如通过 ``olla
 
 下一章将进入实践：选择框架、部署模型、发送请求并构造压测，把本章的框架认知转化为
 可测量的第一次部署。关于如何搭建第一个可复现的推理服务，参见
-:ref:`第 4 章 快速上手：部署与压测 <chapter-04>`。
+:ref:`第 4 章 <chapter-04>`。

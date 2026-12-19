@@ -323,7 +323,7 @@ MoE 与稀疏模型的系统效率。MoE 用较少激活参数获得较大模型
 - MLSys Conference 论文与教程. https://mlsys.org/
 - USENIX OSDI 与 NSDI 论文. https://www.usenix.org/conferences
 - vLLM 项目文档与论文. https://docs.vllm.ai/
-- SGLang 项目文档与论文. https://docs.sglang.ai/
+- SGLang 项目文档与论文. https://docs.sglang.io/
 - FlashAttention 论文与开源实现. https://arxiv.org/abs/2205.14135
 - PagedAttention 论文：*Efficient Memory Management for Large Language Model Serving with PagedAttention*. https://arxiv.org/abs/2309.06180
 - MLCommons, *MLPerf Inference Benchmarks*. https://mlcommons.org/benchmarks/inference-datacenter/

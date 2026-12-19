@@ -549,7 +549,7 @@ SLO 的目标并发、故障冗余（N+1）、冷启动与扩容延迟、模型�
 - KEDA 文档：基于事件与队列的自动扩缩容. https://keda.sh/docs/
 - Envoy 文档：七层路由、熔断、异常点检测与负载均衡. https://www.envoyproxy.io/docs/
 - vLLM 文档：生产部署、路由与分布式服务. https://docs.vllm.ai/
-- SGLang 文档：Router 与服务部署. https://docs.sglang.ai/
+- SGLang 文档：Router 与服务部署. https://docs.sglang.io/
 - NVIDIA TensorRT-LLM 文档：多机部署与分布式推理. https://nvidia.github.io/TensorRT-LLM/
 - NVIDIA NCCL 文档与测试工具. https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/
 - MLCommons, *MLPerf Inference Benchmarks*. https://mlcommons.org/benchmarks/inference-datacenter/
@@ -569,4 +569,4 @@ SLO 相关的排队、延迟与容量为主信号，结合预测、余量、冷�
 的容量账本。
 
 下一章将讨论成本、容量与 SLA 规划，把本章的集群容量与扩缩容策略进一步落到
-成本模型、SLA 承诺与资源规划上。详见 :ref:`第 18 章 成本、容量与 SLA 规划 <chapter-18>`。
+成本模型、SLA 承诺与资源规划上。详见 :ref:`第 18 章 <chapter-18>`。

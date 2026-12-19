@@ -102,7 +102,7 @@ Qwen3-30B-A3B 的激活参数只有约 3.3B，看起来接近小模型的计算�
 更重要的是，激活参数少不等于延迟按比例下降：Decode 小批次时，每个专家可能只收到
 几个 Token，矩阵乘的“行数”很小，张量核心利用率低，性能更多受权重读取、内核启动
 与调度开销限制；只有批次足够大、每个专家收到足够多 Token 时，分组矩阵乘才能接近
-计算峰值。第 11 章讨论的启动开销与带宽受限问题，在 MoE 的小专家矩阵乘上会进一步
+计算峰值。:ref:`第 11 章 <chapter-11>` 讨论的启动开销与带宽受限问题，在 MoE 的小专家矩阵乘上会进一步
 放大。
 
 路由机制
@@ -446,7 +446,7 @@ Token，同时避免热点专家排队与跨卡通信成为瓶颈。实际系统
 - Qwen Team, *Qwen3 Technical Report*, 2025. https://arxiv.org/abs/2505.09388
 - DeepSeek, *DeepEP* 通信库与 *DeepGEMM* 内核库. https://github.com/deepseek-ai/DeepEP
 - vLLM 文档. https://docs.vllm.ai/
-- SGLang 文档. https://docs.sglang.ai/
+- SGLang 文档. https://docs.sglang.io/
 - NVIDIA TensorRT-LLM 文档. https://nvidia.github.io/TensorRT-LLM/
 
 本章小结
@@ -463,4 +463,4 @@ MoE 用路由与稀疏激活把“模型容量”和“单 Token 计算量”解
 负载分布和各阶段耗时，而不是只看激活参数或单一大批次吞吐。
 
 下一章将讨论性能剖析与调优方法论，把前面各章的优化手段放到统一的测量、假设与
-验证流程中。详见 :ref:`第 15 章 性能剖析与调优方法论 <chapter-15>`。
+验证流程中。详见 :ref:`第 15 章 <chapter-15>`。

@@ -481,7 +481,7 @@ Orca 系统（OSDI 2022）提出了 **迭代级调度（Iteration-Level Scheduli
 .. seealso::
 
    Orca 的论文与实现细节参见 `Orca: A Distributed Serving System for Transformer-Based Generative Models <https://www.usenix.org/system/files/osdi22-yu.pdf>`_ （OSDI 2022）。
-   第 6 章会结合调度器实现继续讨论迭代级调度与连续批处理。
+   :ref:`第 6 章 <chapter-06>` 会结合调度器实现继续讨论迭代级调度与连续批处理。
 
 分页注意力与 KV 缓存管理
 ------------------------
@@ -500,8 +500,8 @@ Orca 系统（OSDI 2022）提出了 **迭代级调度（Iteration-Level Scheduli
 .. note::
 
    分页注意力解决的是“显存怎么装得更满、更灵活”的问题，而不是减少模型本身的 KV 计算量。
-   它也需要额外的块表管理、间接寻址与内核实现支持。第 5 章会推导 KV 缓存大小，第 7 章
-   与第 12 章会分别讨论注意力算子和前缀复用的进一步优化。
+   它也需要额外的块表管理、间接寻址与内核实现支持。:ref:`第 5 章 <chapter-05>` 会推导 KV 缓存大小，:ref:`第 7 章 <chapter-07>`
+   与 :ref:`第 12 章 <chapter-12>` 会分别讨论注意力算子和前缀复用的进一步优化。
 
 Chunked Prefill：让长输入不阻塞短输出
 -------------------------------------
@@ -609,18 +609,8 @@ GPU 约 3.3 rps，约为共置方案的 2.1 倍。分离的代价是 KV 缓存�
    掩盖。
 5. 检查护栏：除了目标指标，还要确认质量评测、P99 尾延迟、显存水位与故障恢复没有退化。
 
-第 15 章会把这条流程展开为完整的性能剖析方法；本章只需要记住一个原则：没有测量与
+:ref:`第 15 章 <chapter-15>` 会把这条流程展开为完整的性能剖析方法；本章只需要记住一个原则：没有测量与
 瓶颈判断的“优化”，很容易只是把开销从一个阶段搬到另一个阶段。
-
-延伸阅读
-========
-
-- `Orca: A Distributed Serving System for Transformer-Based Generative Models <https://www.usenix.org/system/files/osdi22-yu.pdf>`_ （OSDI 2022）：迭代级调度与选择性批处理的经典论文。
-- `Efficient Memory Management for Large Language Model Serving with PagedAttention <https://arxiv.org/abs/2309.06180>`_ （SOSP 2023）：vLLM 的 KV 缓存分页管理与实测分析。
-- `DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving <https://arxiv.org/abs/2401.09670>`_ （OSDI 2024）：Prefill-Decode 分离与有效吞吐量定义。
-- `NVIDIA NIM LLM Benchmarking Metrics <https://docs.nvidia.com/nim/benchmarking/llm/1.0.0/metrics.md>`_：TTFT、ITL、TPOT 与吞吐指标的官方定义及工具口径差异。
-- `NVIDIA H100 Tensor Core GPU <https://www.nvidia.com/en-us/data-center/h100/>`_ 与 `NVIDIA A100 Tensor Core GPU <https://www.nvidia.com/en-us/data-center/a100/>`_：显存带宽与峰值算力规格。
-- `Meta Llama 3 8B 模型卡 <https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md>`_：本章估算使用的层数、KV 头数与注意力维度参数。
 
 常见陷阱
 ========
@@ -633,6 +623,16 @@ GPU 约 3.3 rps，约为共置方案的 2.1 倍。分离的代价是 KV 缓存�
 - 只关注 GPU 算子，忽略调度排队、KV 缓存碎片与显存容量上限。
 - 混淆 Prefill 与 Decode 的瓶颈，用算力优化手段处理显存带宽受限的单流 Decode。
 - 报告性能数字时缺少硬件、模型、精度、并发、长度与工具版本，导致结果无法复现。
+
+延伸阅读
+========
+
+- `Orca: A Distributed Serving System for Transformer-Based Generative Models <https://www.usenix.org/system/files/osdi22-yu.pdf>`_ （OSDI 2022）：迭代级调度与选择性批处理的经典论文。
+- `Efficient Memory Management for Large Language Model Serving with PagedAttention <https://arxiv.org/abs/2309.06180>`_ （SOSP 2023）：vLLM 的 KV 缓存分页管理与实测分析。
+- `DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving <https://arxiv.org/abs/2401.09670>`_ （OSDI 2024）：Prefill-Decode 分离与有效吞吐量定义。
+- `NVIDIA NIM LLM Benchmarking Metrics <https://docs.nvidia.com/nim/benchmarking/llm/1.0.0/metrics.md>`_：TTFT、ITL、TPOT 与吞吐指标的官方定义及工具口径差异。
+- `NVIDIA H100 Tensor Core GPU <https://www.nvidia.com/en-us/data-center/h100/>`_ 与 `NVIDIA A100 Tensor Core GPU <https://www.nvidia.com/en-us/data-center/a100/>`_：显存带宽与峰值算力规格。
+- `Meta Llama 3 8B 模型卡 <https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md>`_：本章估算使用的层数、KV 头数与注意力维度参数。
 
 本章小结
 ========
@@ -649,5 +649,5 @@ GPU 约 3.3 rps，约为共置方案的 2.1 倍。分离的代价是 KV 缓存�
 - 连续批处理、分页注意力、Chunked Prefill 与 Prefill-Decode 分离分别针对调度、显存管理、阶段干扰
   与资源争用问题；每项优化都有代价，应先建立可复现基线，再基于瓶颈做取舍。
 
-下一章将从 :ref:`第 2 章 硬件与显存基础 <chapter-02>` 开始，把本章使用的显存、带宽与
+下一章将从 :ref:`第 2 章 <chapter-02>` 开始，把本章使用的显存、带宽与
 算力概念落到具体的 GPU 架构和显存账本上。

@@ -606,7 +606,7 @@ Amdahl 定律提醒我们并行与局部优化的上限。若某部分占基线�
 - Google, *Site Reliability Engineering*. https://sre.google/sre-book/
 - MLCommons, *MLPerf Inference Benchmarks*. https://mlcommons.org/benchmarks/inference-datacenter/
 - vLLM 文档. https://docs.vllm.ai/
-- SGLang 文档. https://docs.sglang.ai/
+- SGLang 文档. https://docs.sglang.io/
 
 本章小结
 ========
@@ -620,4 +620,4 @@ Amdahl 定律提醒我们并行与局部优化的上限。若某部分占基线�
 改善了有效吞吐与用户体验，以及是否引入了尾延迟、显存、通信或质量上的新问题。
 
 下一章将进入单机部署与多卡服务，把本章的方法应用到具体部署形态与并行配置中。
-详见 :ref:`第 16 章 单机部署与多卡服务 <chapter-16>`。
+详见 :ref:`第 16 章 <chapter-16>`。

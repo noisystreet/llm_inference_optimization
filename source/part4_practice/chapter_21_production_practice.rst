@@ -439,7 +439,7 @@ Prefill 变长、KV 占用上升、实例频繁抢占，TTFT P95 从 0.8 秒升�
 - Betsy Beyer et al., *The Site Reliability Workbook*. https://sre.google/workbook/table-of-contents/
 - Kubernetes 文档：生产最佳实践、健康检查、优雅停机与发布策略. https://kubernetes.io/docs/
 - vLLM 文档：生产部署、性能基准与配置参数. https://docs.vllm.ai/
-- SGLang 文档：服务部署、路由与性能调优. https://docs.sglang.ai/
+- SGLang 文档：服务部署、路由与性能调优. https://docs.sglang.io/
 - NVIDIA TensorRT-LLM 文档：部署、量化与性能优化. https://nvidia.github.io/TensorRT-LLM/
 - OpenTelemetry 文档：追踪、指标与日志采集. https://opentelemetry.io/docs/
 - Google Cloud Architecture Framework：可靠性与成本优化. https://cloud.google.com/architecture/framework
@@ -459,4 +459,4 @@ Prefill 变长、KV 占用上升、实例频繁抢占，TTFT P95 从 0.8 秒升�
 稳定性之间保持可持续的平衡。
 
 下一章将讨论软硬件协同设计与推理基础设施的演进，展望模型结构、硬件能力与系统
-软件之间的共同优化。详见 :ref:`第 22 章 软硬件协同与未来展望 <chapter-22>`。
+软件之间的共同优化。详见 :ref:`第 22 章 <chapter-22>`。

@@ -474,7 +474,7 @@ readiness 应指向不同语义的端点：存活探针只判断进程是否还�
   避免把持续故障变成重启风暴。重启后重新做就绪检查与预热。
 - 配置版本化：将启动命令、环境变量、模型版本、精度、并行参数与资源限额写入
   版本化配置或部署清单，避免“某台机器上多敲了一个参数”导致行为不一致；变更
-  配置后按第 15 章的方法做基准与回归验证。
+  配置后按 :ref:`第 15 章 <chapter-15>` 的方法做基准与回归验证。
 - **容器化部署（Containerized Deployment）**：用镜像固定驱动兼容层、引擎、依赖
   与默认配置，模型与缓存通过卷挂载；不要把模型权重打进镜像导致镜像膨胀与更新
   困难。容器需要正确的 GPU 设备映射、共享内存、IPC 与资源限额；若使用宿主机
@@ -516,7 +516,7 @@ readiness 应指向不同语义的端点：存活探针只判断进程是否还�
 6. 启动实例并检查就绪：确认加载日志、GPU 显存、通信组、健康端点与预热成功；
    冒烟测试短请求、长上下文、流式与取消。
 7. 压测与调优：按真实工作负载做闭环与开环压测，记录 TTFT、TPOT、有效吞吐、
-   显存峰值、GPU 利用率与错误率；依据第 15 章方法定位瓶颈并调整参数。
+   显存峰值、GPU 利用率与错误率；依据 :ref:`第 15 章 <chapter-15>` 方法定位瓶颈并调整参数。
 8. 接入入口与监控：配置反向代理、TLS、鉴权、限流、流式超时、日志与指标；验证
    多实例负载均衡、故障摘除、超时与重试行为。
 9. 测试生命周期：模拟启动失败、OOM、客户端取消、实例重启与优雅停机；确认在途
@@ -572,7 +572,7 @@ readiness 应指向不同语义的端点：存活探针只判断进程是否还�
 ========
 
 - vLLM 文档，服务部署与 OpenAI 兼容服务器. https://docs.vllm.ai/
-- SGLang 文档，服务启动与部署. https://docs.sglang.ai/
+- SGLang 文档，服务启动与部署. https://docs.sglang.io/
 - NVIDIA TensorRT-LLM 文档. https://nvidia.github.io/TensorRT-LLM/
 - NVIDIA, *Multi-Instance GPU (MIG) User Guide*. https://docs.nvidia.com/datacenter/tesla/mig-user-guide/
 - NVIDIA, *NVIDIA Container Toolkit Documentation*. https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/
@@ -593,4 +593,4 @@ readiness 应指向不同语义的端点：存活探针只判断进程是否还�
 单机容量不足或需要容忍整机故障时，就需要进入下一章的集群与弹性扩缩容。
 
 下一章将讨论集群部署、跨节点并行、拥塞与弹性扩缩容。详见
-:ref:`第 17 章 集群与弹性扩缩容 <chapter-17>`。
+:ref:`第 17 章 <chapter-17>`。

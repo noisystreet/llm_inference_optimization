@@ -7,7 +7,7 @@
 本章概述
 ========
 
-第 1 章用“显存、带宽与算力”给推理性能搭了一个粗略的坐标系，但很多工程判断仍停留在
+:ref:`第 1 章 <chapter-01>` 用“显存、带宽与算力”给推理性能搭了一个粗略的坐标系，但很多工程判断仍停留在
 直觉层面：为什么一张标称 989 TFLOPS 的卡，跑单流 Decode 只有每秒两百个 token？为什么
 8B 模型在 80 GB 显卡上并发几十条 4K 序列就显存告急？为什么换一张算力相近但带宽只有
 一半的卡，Prefill 变化不大而 Decode 直接腰斩？
@@ -145,7 +145,7 @@ Roofline 模型由 Williams、Waterman 与 Patterson 在 2009 年提出，用来
    I_{\text{ridge}} = \frac{P_{\text{peak}}}{B_{\text{mem}}}
 
 当负载的算术强度低于拐点时，性能上界由“强度乘以带宽”决定，属于显存带宽受限；高于
-拐点时，性能上界由峰值算力决定，属于算力受限。下图以第 1 章的 Llama 3 8B 估算为例，
+拐点时，性能上界由峰值算力决定，属于算力受限。下图以 :ref:`第 1 章 <chapter-01>` 的 Llama 3 8B 估算为例，
 画出 H100 SXM 80GB 与 A100 SXM 80GB 在 BF16 下的理想 Roofline，并标出单流 Decode、
 批量 Decode 与长输入 Prefill 所在的位置：
 
@@ -163,7 +163,7 @@ Roofline 模型由 Williams、Waterman 与 Patterson 在 2009 年提出，用来
 把常见负载放上 Roofline
 -----------------------
 
-第 1 章已经给出线性层主导下的近似算术强度：FP16/BF16 权重（每参数 2 字节）时，
+:ref:`第 1 章 <chapter-01>` 已经给出线性层主导下的近似算术强度：FP16/BF16 权重（每参数 2 字节）时，
 Prefill 约为 :math:`L` FLOP/byte，单请求单步 Decode 约为 1 FLOP/byte；若一个 Decode 批次有
 :math:`B` 条请求，权重读一次服务 :math:`B` 个 token，算术强度近似随 :math:`B` 增长。
 下表把这些位置与两张卡的拐点放在一起：
@@ -304,7 +304,7 @@ GPU 规格表怎么读
 从规格到真实性能
 ----------------
 
-把上一节的规格代进第 1 章的简单模型，可以得到 8B 模型 FP16 推理的理想上界。下表只
+把上一节的规格代进 :ref:`第 1 章 <chapter-01>` 的简单模型，可以得到 8B 模型 FP16 推理的理想上界。下表只
 计算权重读取与线性层矩阵乘，忽略 KV 读取、注意力计算与所有运行时开销：
 
 .. list-table:: 8B 模型 FP16 推理的理想上界对比
@@ -568,15 +568,6 @@ KV 的流量减半。代价是数值精度下降，需要在目标任务上评�
 这些问题会在后续章节展开成具体的分析工具与优化方法，本章只需要建立一条稳定的判断链：
 先算容量，再算流量，最后看算力。
 
-延伸阅读
-========
-
-- `Roofline: An Insightful Visual Performance Model for Multicore Architectures <https://dl.acm.org/doi/10.1145/1498765.1498785>`_ （CACM 2009）：Roofline 模型的原始论文，也可阅读 `Berkeley 技术报告版本 <https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.pdf>`_。
-- `NVIDIA H100 Tensor Core GPU <https://www.nvidia.com/en-us/data-center/h100/>`_、`NVIDIA A100 Tensor Core GPU <https://www.nvidia.com/en-us/data-center/a100/>`_ 与 `NVIDIA L40S GPU <https://www.nvidia.com/en-us/data-center/l40s/>`_：本章硬件规格的官方来源。
-- `NVIDIA CUDA C++ Programming Guide <https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html>`_：线程层次、共享内存、寄存器与 Tensor Core 编程模型。
-- `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness <https://arxiv.org/abs/2205.14135>`_ （2022）：从 IO 角度优化注意力的代表工作。
-- `Meta Llama 3 模型卡 <https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md>`_：本章估算使用的层数、KV 头数与上下文长度参数。
-
 常见陷阱
 ========
 
@@ -590,6 +581,15 @@ KV 的流量减半。代价是数值精度下降，需要在目标任务上评�
 - 把理论上界当成实测性能，报告结果时缺少硬件、模型、精度、并发、输入输出长度与框架
   版本。
 - 用平均带宽或平均算力估算尾延迟，忽略批次形状、缓存命中与功耗限制带来的波动。
+
+延伸阅读
+========
+
+- `Roofline: An Insightful Visual Performance Model for Multicore Architectures <https://dl.acm.org/doi/10.1145/1498765.1498785>`_ （CACM 2009）：Roofline 模型的原始论文，也可阅读 `Berkeley 技术报告版本 <https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.pdf>`_。
+- `NVIDIA H100 Tensor Core GPU <https://www.nvidia.com/en-us/data-center/h100/>`_、`NVIDIA A100 Tensor Core GPU <https://www.nvidia.com/en-us/data-center/a100/>`_ 与 `NVIDIA L40S GPU <https://www.nvidia.com/en-us/data-center/l40s/>`_：本章硬件规格的官方来源。
+- `NVIDIA CUDA C++ Programming Guide <https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html>`_：线程层次、共享内存、寄存器与 Tensor Core 编程模型。
+- `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness <https://arxiv.org/abs/2205.14135>`_ （2022）：从 IO 角度优化注意力的代表工作。
+- `Meta Llama 3 模型卡 <https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md>`_：本章估算使用的层数、KV 头数与上下文长度参数。
 
 本章小结
 ========
@@ -613,5 +613,5 @@ KV 的流量减半。代价是数值精度下降，需要在目标任务上评�
 - 算力提升对不同负载的收益不同：H100 相比 A100 的 BF16 峰值约为 3.17 倍，带宽约为
   1.64 倍，因此 Prefill 理想时间接近按算力缩放，而单流 Decode 上界更接近按带宽缩放。
 
-下一章将进入 :ref:`第 3 章 推理框架巡览 <chapter-03>`，看看 vLLM、SGLang、TensorRT-LLM、
+下一章将进入 :ref:`第 3 章 <chapter-03>`，看看 vLLM、SGLang、TensorRT-LLM、
 llama.cpp 等框架如何把这些硬件约束转化为具体的调度、显存管理与算子实现。

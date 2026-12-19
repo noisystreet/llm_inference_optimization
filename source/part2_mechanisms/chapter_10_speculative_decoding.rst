@@ -36,7 +36,7 @@ Decode 的串行瓶颈
 每一步都在重复读取权重
 ----------------------
 
-第 5 章与第 7 章反复算过同一笔账：Decode 每生成一个 Token，都要读取全部层权重与历史
+:ref:`第 5 章 <chapter-05>` 与 :ref:`第 7 章 <chapter-07>` 反复算过同一笔账：Decode 每生成一个 Token，都要读取全部层权重与历史
 KV 缓存，而计算量相对很小。以 BF16 的 Qwen2.5-7B 为例，单次读取约 14.2 GiB 权重在
 L4 的 300 GB/s 带宽下就需要约 50 ms，实际单步延迟受内核、KV、调度与通信影响会更高。
 Batch 增大可以复用一次权重读取，提高吞吐，但单条请求的延迟并不会因此下降；当并发不够
@@ -675,7 +675,7 @@ Token 数；以及逐位置接受率，用来判断是第一个候选就不准�
 - vLLM 文档：投机解码配置与支持的方法
   <https://docs.vllm.ai/en/latest/features/spec_decode.html>
 - SGLang 文档：投机解码、结构化输出与并行配置
-  <https://docs.sglang.ai/>
+  <https://docs.sglang.io/>
 
 本章小结
 ========
@@ -700,4 +700,4 @@ Token 数；以及逐位置接受率，用来判断是第一个候选就不准�
 
 下一章讨论编译与算子优化，关注内核启动开销、算子融合、CUDA Graph 与
 :math:`\text{torch.compile}` 等编译手段如何降低端到端延迟，参见
-:ref:`第 11 章 编译与算子优化 <chapter-11>`。
+:ref:`第 11 章 <chapter-11>`。

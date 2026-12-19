@@ -7,7 +7,7 @@
 本章概述
 ========
 
-第 3 章从框架版图的角度介绍了主流推理引擎，这一章把视角落到一台机器上：启动一个真正
+:ref:`第 3 章 <chapter-03>` 从框架版图的角度介绍了主流推理引擎，这一章把视角落到一台机器上：启动一个真正
 能接收请求的服务，用可复现的方式向它施压，并从延迟、吞吐和运行指标中读出第一个瓶颈。
 部署与压测是后续所有优化工作的基础，因为任何优化都必须先有一个稳定、可重复的基线，否则
 改动前后的数字没有可比性。
@@ -66,7 +66,7 @@ OpenAI 兼容服务；用 ``curl`` 验证非流式与流式接口；设计固定
 
 模型选择上，``Qwen2.5-7B-Instruct`` 的参数量约 7.6 B，BF16 权重约 15 GB，在 24 GB 单卡上
 可以留出几 GB 给 KV 缓存和运行时开销。如果手头只有 16 GB 显存，可以改用
-``Qwen/Qwen2.5-3B-Instruct``，或者使用第 3 章提到的量化版本；不要把 7B BF16 硬塞进
+``Qwen/Qwen2.5-3B-Instruct``，或者使用 :ref:`第 3 章 <chapter-03>` 提到的量化版本；不要把 7B BF16 硬塞进
 16 GB 后把启动失败归因于框架本身。模型的实际显存占用还会受到分词器、CUDA 上下文、
 激活值和 CUDA Graph 等因素影响，最终以服务启动日志为准。
 
@@ -546,7 +546,7 @@ vLLM v0.35.0 推荐使用 ``vllm bench serve`` 而不是旧版脚本。下面的
 换一个引擎验证同样的指标
 ------------------------
 
-SGLang v1.0.1 也提供在线压测工具 ``python3 -m sglang.bench_serving``。先按第 3 章的
+SGLang v1.0.1 也提供在线压测工具 ``python3 -m sglang.bench_serving``。先按 :ref:`第 3 章 <chapter-03>` 的
 方式启动服务，例如使用 ``sglang serve Qwen/Qwen2.5-7B-Instruct --host 0.0.0.0 --port 30000``，
 再在压测客户端执行：
 
@@ -724,29 +724,9 @@ vLLM 在 ``/metrics`` 暴露 Prometheus 指标；压测期间可以反复查看�
 显存和算力，但每层集合通信会带来额外延迟，单卡吞吐不能简单乘以卡数；第三，压测覆盖的
 是稳定状态，冷启动、模型更新和故障切换需要单独验证。
 
-本章的基线可以直接作为后续章节的对照：读第 5 章时，你会看到 KV 缓存如何占用显存并影响
+本章的基线可以直接作为后续章节的对照：读 :ref:`第 5 章 <chapter-05>` 时，你会看到 KV 缓存如何占用显存并影响
 并发上限；读 Prefill 与 Decode 优化时，可以用同一套压测命令验证 TTFT、TPOT 和有效吞吐
 的变化。
-
-延伸阅读
-========
-
-- vLLM v0.35.0 基准测试 CLI 文档：在线压测参数、指标定义与输出示例
-  <https://github.com/vllm-project/vllm/blob/v0.35.0/docs/benchmarking/cli.md>
-- vLLM v0.35.0 快速开始：模型加载、``vllm serve`` 与对话请求
-  <https://github.com/vllm-project/vllm/blob/v0.35.0/docs/getting_started/quickstart.md>
-- vLLM v0.35.0 OpenAI 兼容服务接口说明
-  <https://github.com/vllm-project/vllm/blob/v0.35.0/docs/serving/online_serving/openai_compatible_server.md>
-- vLLM v0.35.0 生产指标：``/metrics`` 与各指标含义
-  <https://github.com/vllm-project/vllm/blob/v0.35.0/docs/usage/metrics.md>
-- vLLM v0.35.0 Docker 部署说明
-  <https://github.com/vllm-project/vllm/blob/v0.35.0/docs/deployment/docker.md>
-- SGLang 在线压测指南：``bench_serving`` 的数据集、到达率与指标
-  <https://docs.sglang.io/developer_guide/bench_serving.html>
-- SGLang 快速开始：安装、启动服务与验证请求
-  <https://docs.sglang.io/docs/get-started/quickstart>
-- DistServe 论文（OSDI 2024）：有效吞吐与延迟约束下的服务配置
-  <https://arxiv.org/abs/2401.09670>
 
 常见陷阱
 ========
@@ -768,6 +748,26 @@ vLLM 在 ``/metrics`` 暴露 Prometheus 指标；压测期间可以反复查看�
 - 在服务端机器上同时跑重型压测客户端。客户端分词、日志和网络收发会与服务争抢 CPU
   与内存带宽；生产评估时把客户端放到独立机器，或至少监控客户端 CPU 是否打满。
 
+延伸阅读
+========
+
+- vLLM v0.35.0 基准测试 CLI 文档：在线压测参数、指标定义与输出示例
+  <https://github.com/vllm-project/vllm/blob/v0.35.0/docs/benchmarking/cli.md>
+- vLLM v0.35.0 快速开始：模型加载、``vllm serve`` 与对话请求
+  <https://github.com/vllm-project/vllm/blob/v0.35.0/docs/getting_started/quickstart.md>
+- vLLM v0.35.0 OpenAI 兼容服务接口说明
+  <https://github.com/vllm-project/vllm/blob/v0.35.0/docs/serving/online_serving/openai_compatible_server.md>
+- vLLM v0.35.0 生产指标：``/metrics`` 与各指标含义
+  <https://github.com/vllm-project/vllm/blob/v0.35.0/docs/usage/metrics.md>
+- vLLM v0.35.0 Docker 部署说明
+  <https://github.com/vllm-project/vllm/blob/v0.35.0/docs/deployment/docker.md>
+- SGLang 在线压测指南：``bench_serving`` 的数据集、到达率与指标
+  <https://docs.sglang.io/developer_guide/bench_serving.html>
+- SGLang 快速开始：安装、启动服务与验证请求
+  <https://docs.sglang.io/docs/get-started/quickstart>
+- DistServe 论文（OSDI 2024）：有效吞吐与延迟约束下的服务配置
+  <https://arxiv.org/abs/2401.09670>
+
 本章小结
 ========
 
@@ -785,4 +785,4 @@ vLLM 在 ``/metrics`` 暴露 Prometheus 指标；压测期间可以反复查看�
 
 下一章进入 Transformer 推理的内部机制，从注意力计算与 **KV 缓存（KV Cache）** 开始，解释
 本章看到的显存容量、并发上限和 TPOT 为什么由这些因素决定，参见
-:ref:`第 5 章 Transformer 推理与 KV Cache <chapter-05>`。
+:ref:`第 5 章 <chapter-05>`。

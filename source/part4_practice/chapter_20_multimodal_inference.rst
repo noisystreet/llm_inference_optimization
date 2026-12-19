@@ -316,7 +316,7 @@ Token 约 300 毫秒，TTS 首包约 150 毫秒，网络约 100 毫秒，合计�
 - Radford et al., *Learning Transferable Visual Models From Natural Language Supervision* （CLIP）. https://arxiv.org/abs/2103.00020
 - Radford et al., *Robust Speech Recognition via Large-Scale Weak Supervision* （Whisper）. https://arxiv.org/abs/2212.04356
 - vLLM 文档：多模态模型支持与调度. https://docs.vllm.ai/
-- SGLang 文档：多模态输入与 Router. https://docs.sglang.ai/
+- SGLang 文档：多模态输入与 Router. https://docs.sglang.io/
 - NVIDIA TensorRT-LLM 文档：多模态与视觉编码器部署. https://nvidia.github.io/TensorRT-LLM/
 - Hugging Face Transformers 文档：多模态处理器与模型. https://huggingface.co/docs/transformers/
 - WebRTC 文档：实时音视频传输与抖动缓冲. https://webrtc.org/
@@ -336,4 +336,4 @@ Token 约 300 毫秒，TTS 首包约 150 毫秒，网络约 100 毫秒，合计�
 体验，而不是用纯文本压测替代。
 
 下一章将讨论生产实践，把前述性能、部署、集群、成本与多模态能力整合为上线前的
-检查清单、故障处理流程与持续运营方法。详见 :ref:`第 21 章 生产实践 <chapter-21>`。
+检查清单、故障处理流程与持续运营方法。详见 :ref:`第 21 章 <chapter-21>`。
