@@ -33,6 +33,11 @@
   MHA/MQA/GQA/MLA 的 KV 压缩公式、FlashAttention 分块与在线 Softmax、FlashDecoding
   与 Split-KV、分页 KV 与混合批次内核，并给出 Qwen2.5-7B 的定量估算与常见陷阱。
 - 术语表新增矩阵吸收、分块计算、在线 Softmax 与 FlashDecoding 等术语。
+- 完成第 8 章《量化推理》正文，梳理量化公式与粒度、INT8/FP8/INT4/NF4 格式、仅权重量化
+  （GPTQ、AWQ、GGUF）、激活量化（SmoothQuant、FP8 W8A8）、KV 缓存量化、PTQ 与 QAT
+  对比、精度评估、引擎选型与常见陷阱。
+- 术语表新增缩放因子、零点、反量化、对称/非对称量化、逐通道/逐组量化、FP8、NF4、
+  仅权重量化、GPTQ、AWQ、SmoothQuant、训练后量化、量化感知训练与 KV 缓存量化等术语。
 
 ### Changed
 
