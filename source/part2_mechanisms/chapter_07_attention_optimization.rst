@@ -16,7 +16,7 @@
 学习目标
 ========
 
-- 理解注意力计算在预填充与解码阶段的瓶颈差异。
+- 理解注意力计算在 Prefill 与 Decode 阶段的瓶颈差异。
 - 掌握 GQA、MQA、MLA 对 KV 缓存与带宽的影响。
 - 理解 FlashAttention 系列算子的分块与在线 Softmax 思想。
 
